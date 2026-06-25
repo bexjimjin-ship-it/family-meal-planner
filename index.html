@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>家庭三餐营养计划</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">家庭饮食计划工具</p>
+        <h1>家庭三餐营养计划</h1>
+        <p class="subtitle">每天快速看早餐、午餐、晚餐，温柔地照顾孩子的成长节奏。</p>
+      </div>
+      <div class="header-actions">
+        <button class="secondary-button" id="resetDataButton" type="button">恢复示例菜单</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="notice">
+        <strong>小提醒：</strong>这里不是医疗诊断网页，只是家庭饮食、作息和运动计划工具。若孩子身高明显偏矮，建议同步咨询儿科或儿童内分泌医生。
+      </section>
+
+      <section class="today-section" aria-labelledby="todayTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="todayDate"></p>
+            <h2 id="todayTitle">今日三餐</h2>
+          </div>
+          <label class="select-label">
+            查看日期
+            <select id="daySelect"></select>
+          </label>
+        </div>
+        <div class="meal-grid" id="todayMeals"></div>
+        <div class="reminders" id="dailyReminders"></div>
+      </section>
+
+      <section aria-labelledby="weekTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">周一到周日</p>
+            <h2 id="weekTitle">一周菜单</h2>
+          </div>
+          <button class="primary-button" id="addMealButton" type="button">添加菜品</button>
+        </div>
+        <div class="week-board" id="weekBoard"></div>
+      </section>
+
+      <section class="two-column">
+        <div aria-labelledby="groceryTitle">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">自动汇总</p>
+              <h2 id="groceryTitle">买菜清单</h2>
+            </div>
+          </div>
+          <div class="grocery-list" id="groceryList"></div>
+        </div>
+
+        <div aria-labelledby="favoritesTitle">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">孩子食物喜好库</p>
+              <h2 id="favoritesTitle">常用菜和偏好</h2>
+            </div>
+            <button class="secondary-button" id="addFavoriteButton" type="button">保存常用菜</button>
+          </div>
+          <div class="preference-panel">
+            <div>
+              <h3>喜欢吃</h3>
+              <p>三文鱼、青花鱼、各种鱼类、花菜、瘦肉、牛里脊肉、菲力牛排、蓝莓、秋葵、土豆丝</p>
+            </div>
+            <div>
+              <h3>能吃但不多</h3>
+              <p>鸡肉、绿色蔬菜、牛肉、西兰花、香菇</p>
+            </div>
+            <div>
+              <h3>不喜欢</h3>
+              <p>虾、蟹、肥肉、带筋肉、豆腐、紫菜、海带</p>
+            </div>
+            <div>
+              <h3>家庭习惯</h3>
+              <p>少吃猪肉。以牛肉、鱼类、鸡蛋、牛奶、蔬菜为主。牛肉优先牛里脊，避免带筋和肥肉多的部位。</p>
+            </div>
+          </div>
+          <div class="favorites-list" id="favoritesList"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="mealDialog">
+      <form method="dialog" id="mealForm">
+        <div class="dialog-heading">
+          <h2 id="dialogTitle">添加菜品</h2>
+          <button class="icon-button" data-close-dialog="mealDialog" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <input type="hidden" id="editingId" />
+        <div class="form-grid">
+          <label>
+            星期
+            <select id="mealDay" required></select>
+          </label>
+          <label>
+            餐次
+            <select id="mealType" required>
+              <option value="breakfast">早餐</option>
+              <option value="lunch">午餐</option>
+              <option value="dinner">晚餐</option>
+            </select>
+          </label>
+          <label class="wide">
+            菜品名称
+            <input id="mealName" maxlength="40" required placeholder="例如：三文鱼饭" />
+          </label>
+          <label>
+            主食
+            <input id="staple" placeholder="米饭、燕麦、土豆、面条" />
+          </label>
+          <label>
+            优质蛋白
+            <input id="protein" placeholder="鱼、牛里脊、鸡蛋、牛奶" />
+          </label>
+          <label>
+            蔬菜
+            <input id="vegetables" placeholder="花菜、西兰花、秋葵" />
+          </label>
+          <label>
+            水果或奶制品
+            <input id="fruitDairy" placeholder="蓝莓、牛奶、酸奶" />
+          </label>
+          <label>
+            运动安排
+            <input id="movement" placeholder="跳绳、摸高、篮球、拉伸" />
+          </label>
+          <label class="wide">
+            备注
+            <textarea id="notes" rows="3" placeholder="少油少盐，给孩子保留熟悉口味"></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-button" data-close-dialog="mealDialog" type="button">取消</button>
+          <button class="primary-button" id="saveMealButton" value="default" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="favoriteDialog">
+      <form method="dialog" id="favoriteForm">
+        <div class="dialog-heading">
+          <h2>保存常用菜</h2>
+          <button class="icon-button" data-close-dialog="favoriteDialog" type="button" aria-label="关闭">×</button>
+        </div>
+        <label>
+          常用菜名称
+          <input id="favoriteName" maxlength="40" required placeholder="例如：牛里脊炒西兰花" />
+        </label>
+        <div class="dialog-actions">
+          <button class="secondary-button" data-close-dialog="favoriteDialog" type="button">取消</button>
+          <button class="primary-button" value="default" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
